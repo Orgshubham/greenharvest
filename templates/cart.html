@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cart | GreenHarvest</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8f2;
+            color: #243b25;
+        }
+
+        nav {
+            background: #1f5c35;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 950px;
+            margin: 40px auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #718077;
+        }
+
+        .item {
+            background: white;
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .product-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f7ed;
+            border-radius: 15px;
+            font-size: 38px;
+            flex-shrink: 0;
+        }
+
+        .details {
+            flex: 1;
+        }
+
+        .name {
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .price-info {
+            color: #718077;
+            font-size: 14px;
+        }
+
+        .subtotal {
+            font-size: 19px;
+            font-weight: bold;
+            color: #1f5c35;
+            min-width: 90px;
+            text-align: right;
+        }
+
+        .remove {
+            background: #ffe8e6;
+            color: #c0392b;
+            text-decoration: none;
+            padding: 9px 13px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .remove:hover {
+            background: #ffd7d4;
+        }
+
+        .summary {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            color: #718077;
+        }
+
+        .grand-total {
+            border-top: 1px solid #e1e8df;
+            margin-top: 10px;
+            padding-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .grand-total span:first-child {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .grand-total span:last-child {
+            font-size: 25px;
+            font-weight: bold;
+            color: #1f5c35;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            gap: 15px;
+        }
+
+        .continue {
+            color: #1f5c35;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .checkout {
+            background: #1f7a45;
+            color: white;
+            padding: 14px 25px;
+            text-decoration: none;
+            border-radius: 11px;
+            font-weight: bold;
+        }
+
+        .checkout:hover {
+            background: #155b32;
+        }
+
+        .empty {
+            background: white;
+            padding: 55px 25px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .empty-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .empty h2 {
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: #718077;
+            margin-bottom: 25px;
+        }
+
+        .products-btn {
+            display: inline-block;
+            background: #1f7a45;
+            color: white;
+            padding: 13px 22px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        @media(max-width: 650px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 16px 5%;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 14px;
+            }
+
+            .container {
+                width: 92%;
+                margin: 30px auto;
+            }
+
+            .heading h1 {
+                font-size: 28px;
+            }
+
+            .item {
+                flex-wrap: wrap;
+                padding: 18px;
+            }
+
+            .details {
+                min-width: calc(100% - 85px);
+            }
+
+            .subtotal {
+                text-align: left;
+                min-width: auto;
+            }
+
+            .remove {
+                margin-left: auto;
+            }
+
+            .actions {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+
+            .continue {
+                text-align: center;
+                padding: 10px;
+            }
+
+            .checkout {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        🌱 GreenHarvest
+    </div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <div class="heading">
+
+        <h1>
+            🛒 Your Cart
+        </h1>
+
+        <p>
+            Review your fresh organic products
+        </p>
+
+    </div>
+
+
+    {% if cart_items %}
+
+        {% for item in cart_items %}
+
+        <div class="item">
+
+            <div class="product-icon">
+                {{ item.product.emoji }}
+            </div>
+
+
+            <div class="details">
+
+                <div class="name">
+                    {{ item.product.name }}
+                </div>
+
+                <div class="price-info">
+                    ₹{{ item.product.price }} / {{ item.product.unit }}
+                    &nbsp; × &nbsp;
+                    {{ item.quantity }}
+                </div>
+
+            </div>
+
+
+            <div class="subtotal">
+                ₹{{ item.subtotal }}
+            </div>
+
+
+            <a
+                class="remove"
+                href="/remove-from-cart/{{ item.product.id }}"
+            >
+                Remove
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+
+        <div class="summary">
+
+            <div class="summary-row">
+
+                <span>
+                    Items
+                </span>
+
+                <span>
+                    {{ cart_items|length }}
+                </span>
+
+            </div>
+
+
+            <div class="grand-total">
+
+                <span>
+                    Total
+                </span>
+
+                <span>
+                    ₹{{ total }}
+                </span>
+
+            </div>
+
+
+            <div class="actions">
+
+                <a
+                    class="continue"
+                    href="/products"
+                >
+                    ← Continue Shopping
+                </a>
+
+
+                <a
+                    class="checkout"
+                    href="/checkout"
+                >
+                    Proceed to Checkout →
+                </a>
+
+            </div>
+
+        </div>
+
+
+    {% else %}
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                🛒
+            </div>
+
+            <h2>
+                Your cart is empty
+            </h2>
+
+            <p>
+                Add some fresh organic products to your cart.
+            </p>
+
+            <a
+                class="products-btn"
+                href="/products"
+            >
+                🌱 View Products
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

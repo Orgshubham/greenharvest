@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | GreenHarvest</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef8e9, #f9fcf7);
+            color: #17351f;
+        }
+
+        nav {
+            min-height: 70px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 7%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.07);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #20733b;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #17351f;
+            font-weight: bold;
+            margin-left: 20px;
+        }
+
+        .page {
+            display: flex;
+            justify-content: center;
+            padding: 40px 15px;
+        }
+
+        .checkout-card {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 15px 45px rgba(31,92,53,0.12);
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .icon {
+            font-size: 45px;
+            margin-bottom: 8px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #718077;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 25px 0 15px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .input-box {
+            display: flex;
+            align-items: flex-start;
+            background: #f7faf6;
+            border: 1px solid #dce7dc;
+            border-radius: 12px;
+            padding: 0 14px;
+        }
+
+        .input-icon {
+            font-size: 19px;
+            margin-right: 10px;
+            padding-top: 15px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 15px 5px;
+            font-size: 16px;
+            color: #17351f;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .payment {
+            background: #f7faf6;
+            border: 1px solid #dce7dc;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .payment-option input {
+            width: auto;
+        }
+
+        .phonepe {
+            margin-top: 15px;
+            background: #eee8ff;
+            border-radius: 12px;
+            padding: 15px;
+            color: #4b2a8a;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .order-total {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 15px;
+            background: #edf7e9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .amount {
+            font-size: 25px;
+            font-weight: bold;
+            color: #20733b;
+        }
+
+        .place-order {
+            width: 100%;
+            border: none;
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 13px;
+            background: #20733b;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .place-order:hover {
+            background: #155b32;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #20733b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .secure {
+            text-align: center;
+            margin-top: 18px;
+            color: #78867c;
+            font-size: 13px;
+        }
+
+        @media(max-width:600px) {
+
+            nav {
+                padding: 14px 5%;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            nav a {
+                font-size: 13px;
+                margin-left: 8px;
+            }
+
+            .checkout-card {
+                padding: 25px 20px;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        🌱 GreenHarvest
+    </div>
+
+    <div>
+        <a href="/products">Products</a>
+        <a href="/cart">🛒 Cart</a>
+    </div>
+
+</nav>
+
+
+<main class="page">
+
+    <div class="checkout-card">
+
+        <div class="heading">
+
+            <div class="icon">
+                📦
+            </div>
+
+            <h1>
+                Complete Your Order
+            </h1>
+
+            <p>
+                Enter your delivery details
+            </p>
+
+        </div>
+
+
+        {% if error %}
+
+        <div style="
+            background:#ffe9e7;
+            color:#b52d24;
+            padding:12px;
+            border-radius:10px;
+            margin-bottom:20px;
+            text-align:center;
+            font-weight:bold;
+        ">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+
+        <form action="/checkout" method="POST">
+
+
+            <div class="section-title">
+                👤 Customer Details
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Full Name
+                </label>
+
+                <div class="input-box">
+
+                    <span class="input-icon">
+                        👤
+                    </span>
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Enter your full name"
+                        minlength="2"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Mobile Number
+                </label>
+
+                <div class="input-box">
+
+                    <span class="input-icon">
+                        📱
+                    </span>
+
+                    <input
+                        type="tel"
+                        name="phone"
+                        placeholder="Enter 10-digit mobile number"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        inputmode="numeric"
+                        autocomplete="tel"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Delivery Address
+                </label>
+
+                <div class="input-box">
+
+                    <span class="input-icon">
+                        📍
+                    </span>
+
+                    <textarea
+                        name="address"
+                        placeholder="House No., Street, Village/City, District, PIN"
+                        minlength="10"
+                        autocomplete="street-address"
+                        required
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-title">
+                💳 Payment Method
+            </div>
+
+
+            <div class="payment">
+
+                <label class="payment-option">
+
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="PhonePe"
+                        checked
+                    >
+
+                    💜 PhonePe / UPI
+
+                </label>
+
+
+                <div class="phonepe">
+
+                    <strong>PhonePe Payment</strong>
+
+                    <br>
+
+                    Online payment will be available here.
+
+                    <br>
+
+                    <small>
+                        PhonePe UPI details will be added when your payment
+                        account/UPI ID is ready.
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="order-total">
+
+                <span>
+                    Total Amount
+                </span>
+
+                <span class="amount">
+                    ₹{{ total }}
+                </span>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="place-order"
+            >
+                Place Order ✓
+            </button>
+
+
+            <a
+                href="/cart"
+                class="back"
+            >
+                ← Back to Cart
+            </a>
+
+
+            <div class="secure">
+                🔒 Your order details are secure
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>

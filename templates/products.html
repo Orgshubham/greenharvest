@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Products | GreenHarvest</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8f2;
+            color: #243b25;
+        }
+
+        nav {
+            background: #1f5c35;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 45px auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #718077;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product {
+            background: white;
+            padding: 28px;
+            text-align: center;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            transition: 0.25s;
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.10);
+        }
+
+        .emoji {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eef7ea;
+            border-radius: 50%;
+            font-size: 55px;
+        }
+
+        .product h2 {
+            margin: 12px 0 8px;
+        }
+
+        .description {
+            color: #718077;
+            font-size: 14px;
+            min-height: 38px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            font-size: 21px;
+            font-weight: bold;
+            color: #1f5c35;
+            margin-bottom: 8px;
+        }
+
+        .stock {
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .available {
+            color: #20733b;
+        }
+
+        .out {
+            color: #c62828;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            background: #1f7a45;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        .btn:hover {
+            background: #155b32;
+        }
+
+        .disabled {
+            display: inline-block;
+            width: 100%;
+            background: #eeeeee;
+            color: #888;
+            padding: 13px 20px;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .empty {
+            background: white;
+            padding: 45px;
+            text-align: center;
+            border-radius: 18px;
+            color: #718077;
+        }
+
+        @media(max-width: 850px) {
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 16px 5%;
+            }
+
+            nav a {
+                margin-left: 8px;
+                font-size: 14px;
+            }
+
+            .container {
+                width: 92%;
+                margin: 30px auto;
+            }
+
+            .heading h1 {
+                font-size: 28px;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .product {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        🌱 GreenHarvest
+    </div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/cart">🛒 Cart</a>
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <div class="heading">
+
+        <h1>
+            🌱 Our Organic Products
+        </h1>
+
+        <p>
+            Fresh • Natural • Farm Direct
+        </p>
+
+    </div>
+
+
+    {% if products %}
+
+    <div class="products">
+
+        {% for product in products %}
+
+        <div class="product">
+
+            <div class="emoji">
+                {{ product.emoji }}
+            </div>
+
+
+            <h2>
+                {{ product.name }}
+            </h2>
+
+
+            <p class="description">
+                {{ product.description }}
+            </p>
+
+
+            <div class="price">
+                ₹{{ product.price }} / {{ product.unit }}
+            </div>
+
+
+            {% if product.stock > 0 %}
+
+                <div class="stock available">
+                    ✅ {{ product.stock }} {{ product.unit }} available
+                </div>
+
+                <a
+                    class="btn"
+                    href="/add-to-cart/{{ product.id }}"
+                >
+                    Add to Cart 🛒
+                </a>
+
+            {% else %}
+
+                <div class="stock out">
+                    ❌ Out of Stock
+                </div>
+
+                <span class="disabled">
+                    Currently Unavailable
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+
+        <h2>
+            🌱 No products available
+        </h2>
+
+        <p style="margin-top:10px;">
+            Please check back soon.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

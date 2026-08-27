@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GreenHarvest | Organic Farming</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f7faf5;
+            color: #17351f;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 18px 7%;
+
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #20733b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #17351f;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #249447;
+        }
+
+        .cart {
+            background: #20733b;
+            color: white !important;
+            padding: 10px 16px;
+            border-radius: 25px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 620px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 80px 7%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #e4f4dc,
+                    #f7faf5
+                );
+        }
+
+        .hero-content {
+            max-width: 650px;
+            animation: fadeUp 1s ease;
+        }
+
+        .tag {
+            display: inline-block;
+
+            background: #d7efd0;
+            color: #20733b;
+
+            padding: 8px 15px;
+            border-radius: 20px;
+
+            margin-bottom: 20px;
+
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            line-height: 1.1;
+
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #249447;
+        }
+
+        .hero p {
+            font-size: 19px;
+            line-height: 1.7;
+
+            color: #53645a;
+
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+
+            padding: 14px 25px;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .primary {
+            background: #20733b;
+            color: white;
+        }
+
+        .primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(32,115,59,0.25);
+        }
+
+        .secondary {
+            border: 2px solid #20733b;
+            color: #20733b;
+        }
+
+        .secondary:hover {
+            background: #20733b;
+            color: white;
+        }
+
+        /* FEATURES */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+
+            gap: 25px;
+
+            padding: 60px 7%;
+        }
+
+        .feature {
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+
+            transition: 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-7px);
+        }
+
+        .feature-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #66756b;
+            line-height: 1.5;
+        }
+
+        /* ABOUT */
+
+        .about {
+            padding: 80px 7%;
+
+            text-align: center;
+
+            background: #eaf5e5;
+        }
+
+        .about h2 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            max-width: 750px;
+
+            margin: auto;
+
+            line-height: 1.8;
+
+            color: #53645a;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #12351f;
+
+            color: white;
+
+            padding: 40px 7%;
+
+            text-align: center;
+        }
+
+        footer p {
+            margin-top: 10px;
+            color: #b8c9bd;
+        }
+
+        /* ANIMATION */
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 750px) {
+
+            nav {
+                padding: 15px 5%;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .hero {
+                min-height: 550px;
+                padding: 60px 5%;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                padding: 40px 5%;
+            }
+
+            .about {
+                padding: 60px 5%;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        🌱 GreenHarvest
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <a href="/products">
+            Products
+        </a>
+
+        <a href="#about">
+            About
+        </a>
+
+        <a href="#contact">
+            Contact
+        </a>
+
+        <a href="/cart" class="cart">
+            🛒 Cart
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="tag">
+            🌿 100% Natural Farming
+        </div>
+
+        <h1>
+            Fresh Food.
+            <span>Healthy Life.</span>
+        </h1>
+
+        <p>
+            Discover fresh, naturally grown organic products
+            directly from trusted farmers.
+        </p>
+
+        <div class="buttons">
+
+            <a href="/products"
+               class="btn primary">
+                Shop Organic Products →
+            </a>
+
+            <a href="#about"
+               class="btn secondary">
+                Learn More
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features">
+
+    <div class="feature">
+
+        <div class="feature-icon">
+            🌱
+        </div>
+
+        <h3>
+            100% Organic
+        </h3>
+
+        <p>
+            Naturally grown products
+            without unnecessary chemicals.
+        </p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">
+            🚜
+        </div>
+
+        <h3>
+            Direct From Farmers
+        </h3>
+
+        <p>
+            Supporting farmers and
+            sustainable agriculture.
+        </p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">
+            🚚
+        </div>
+
+        <h3>
+            Fresh Delivery
+        </h3>
+
+        <p>
+            Fresh products delivered
+            directly to your doorstep.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <h2>
+        Why GreenHarvest?
+    </h2>
+
+    <p>
+        We believe that healthy food starts with healthy soil.
+        Our mission is to connect farmers and customers through
+        sustainable organic farming while making fresh food
+        easier to access.
+    </p>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="about" id="contact">
+
+    <h2>
+        Contact Us
+    </h2>
+
+    <p>
+        📧 organicfarm@example.com
+        <br><br>
+        📞 +91 00000 00000
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>
+        🌱 GreenHarvest
+    </h3>
+
+    <p>
+        Fresh • Natural • Sustainable
+    </p>
+
+    <p>
+        © 2026 GreenHarvest. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+</body>
+</html>

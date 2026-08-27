@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Successful | GreenHarvest</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef8e9, #f8fcf6);
+            color: #17351f;
+        }
+
+        nav {
+            height: 70px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 7%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #20733b;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #17351f;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        .page {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .success-card {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 18px 50px rgba(31,92,53,0.13);
+            animation: showCard 0.6s ease;
+        }
+
+        .success-icon {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+            background: #e4f5df;
+
+            font-size: 45px;
+
+            animation: pop 0.6s ease;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .message {
+            color: #718077;
+            margin-bottom: 30px;
+        }
+
+        .details {
+            background: #f7faf6;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e1e9e0;
+        }
+
+        .row:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            color: #718077;
+        }
+
+        .value {
+            font-weight: bold;
+            text-align: right;
+            max-width: 60%;
+            overflow-wrap: anywhere;
+        }
+
+        .amount {
+            color: #20733b;
+            font-size: 21px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        .primary {
+            background: #20733b;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #155b32;
+            transform: translateY(-2px);
+        }
+
+        .secondary {
+            border: 2px solid #20733b;
+            color: #20733b;
+        }
+
+        .secondary:hover {
+            background: #20733b;
+            color: white;
+        }
+
+        .note {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #7a887e;
+        }
+
+        @keyframes showCard {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(0);
+            }
+
+            70% {
+                transform: scale(1.15);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            .success-card {
+                padding: 28px 20px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            nav {
+                padding: 0 5%;
+            }
+
+            nav a {
+                font-size: 13px;
+                margin-left: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">
+            🌱 GreenHarvest
+        </div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/cart">🛒 Cart</a>
+        </div>
+
+    </nav>
+
+
+    <main class="page">
+
+        <div class="success-card">
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+            <h1>
+                Order Placed Successfully!
+            </h1>
+
+            <p class="message">
+                Thank you for shopping with GreenHarvest 🌱
+            </p>
+
+
+            <div class="details">
+
+                <div class="row">
+
+                    <span class="label">
+                        Customer
+                    </span>
+
+                    <span class="value">
+                        {{ order.name }}
+                    </span>
+
+                </div>
+
+
+                <div class="row">
+
+                    <span class="label">
+                        Mobile
+                    </span>
+
+                    <span class="value">
+                        {{ order.phone }}
+                    </span>
+
+                </div>
+
+
+                <div class="row">
+
+                    <span class="label">
+                        Delivery Address
+                    </span>
+
+                    <span class="value">
+                        {{ order.address }}
+                    </span>
+
+                </div>
+
+
+                <div class="row">
+
+                    <span class="label">
+                        Total Amount
+                    </span>
+
+                    <span class="value amount">
+                        ₹{{ order.total }}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="buttons">
+
+                <a href="/products" class="btn primary">
+                    Continue Shopping
+                </a>
+
+                <a href="/" class="btn secondary">
+                    Back to Home
+                </a>
+
+            </div>
+
+
+            <p class="note">
+                🌿 Your order has been received and is being processed.
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
